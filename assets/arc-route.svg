@@ -1,0 +1,34 @@
+<svg width="920" height="320" viewBox="0 0 920 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Unified Balance route to Arc</title>
+  <desc id="desc">USDC source chains converge into Circle Gateway and settle on Arc.</desc>
+  <rect width="920" height="320" rx="24" fill="#0B0F13"/>
+  <path d="M0 80H920" stroke="#FFFFFF" stroke-opacity=".04"/>
+  <path d="M0 160H920" stroke="#FFFFFF" stroke-opacity=".04"/>
+  <path d="M0 240H920" stroke="#FFFFFF" stroke-opacity=".04"/>
+  <path d="M180 80C280 80 294 160 408 160" stroke="#7DD3FC" stroke-width="8" stroke-linecap="round"/>
+  <path d="M180 140C286 140 298 160 408 160" stroke="#48E6A0" stroke-width="8" stroke-linecap="round"/>
+  <path d="M180 200C286 200 298 160 408 160" stroke="#9B87F5" stroke-width="8" stroke-linecap="round"/>
+  <path d="M180 260C286 260 298 160 408 160" stroke="#F6B74F" stroke-width="8" stroke-linecap="round"/>
+  <path d="M522 160C622 160 652 160 754 160" stroke="#48E6A0" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="128" cy="80" r="44" fill="#111820" stroke="#7DD3FC" stroke-width="3"/>
+  <circle cx="128" cy="140" r="44" fill="#111820" stroke="#48E6A0" stroke-width="3"/>
+  <circle cx="128" cy="200" r="44" fill="#111820" stroke="#9B87F5" stroke-width="3"/>
+  <circle cx="128" cy="260" r="44" fill="#111820" stroke="#F6B74F" stroke-width="3"/>
+  <circle cx="462" cy="160" r="66" fill="#101714" stroke="#48E6A0" stroke-width="4"/>
+  <circle cx="808" cy="160" r="60" fill="#12100B" stroke="#F6B74F" stroke-width="4"/>
+  <text x="128" y="76" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#F4F6EF">Base</text>
+  <text x="128" y="97" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" fill="#AAB2B4">USDC</text>
+  <text x="128" y="136" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#F4F6EF">Arb</text>
+  <text x="128" y="157" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" fill="#AAB2B4">USDC</text>
+  <text x="128" y="196" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#F4F6EF">Eth</text>
+  <text x="128" y="217" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" fill="#AAB2B4">USDC</text>
+  <text x="128" y="256" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#F4F6EF">Sol</text>
+  <text x="128" y="277" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" fill="#AAB2B4">USDC</text>
+  <text x="462" y="150" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="900" fill="#F4F6EF">Gateway</text>
+  <text x="462" y="176" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" fill="#48E6A0">Unified Balance</text>
+  <text x="808" y="154" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="900" fill="#F4F6EF">Arc</text>
+  <text x="808" y="179" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" fill="#F6B74F">Spend</text>
+  <circle cx="586" cy="160" r="9" fill="#48E6A0"/>
+  <circle cx="634" cy="160" r="9" fill="#48E6A0" opacity=".72"/>
+  <circle cx="682" cy="160" r="9" fill="#48E6A0" opacity=".46"/>
+</svg>

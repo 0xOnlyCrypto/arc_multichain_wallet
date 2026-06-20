@@ -1,0 +1,10 @@
+{
+  "name": "arc-multichain-wallet",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Arc-themed multichain USDC wallet prototype with demo and connected wallet modes.",
+  "scripts": {
+    "dev": "node server.cjs",
+    "test": "node tests/smoke.cjs"
+  }
+}

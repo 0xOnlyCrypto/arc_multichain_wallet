@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arc Multichain USDC Wallet</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./index.html" aria-label="Arc Multichain Wallet">
+          <span class="brand-mark">A</span>
+          <span>Arc Wallet</span>
+        </a>
+        <div class="wallet-actions">
+          <div class="mode-control" aria-label="Wallet mode">
+            <button id="demoMode" class="mode-button active" type="button">Demo</button>
+            <button id="walletMode" class="mode-button" type="button">Wallet</button>
+          </div>
+          <span id="networkStatus" class="status-pill">Demo balances</span>
+          <button id="connectWallet" class="primary-action compact-action" type="button">
+            Connect wallet
+          </button>
+        </div>
+      </header>
+
+      <section class="hero-console" aria-label="Wallet overview">
+        <div class="hero-copy">
+          <p class="eyebrow">App Kit / Unified Balance</p>
+          <h1>Unified USDC control plane for Arc.</h1>
+          <p id="modeDescription">
+            Aggregate USDC from multiple chains, keep pending Gateway state visible,
+            and spend on Arc with a checkout-ready flow.
+          </p>
+        </div>
+        <div class="hero-rail" aria-hidden="true">
+          <span>Base</span>
+          <span>Arbitrum</span>
+          <strong>Gateway</strong>
+          <span>Arc</span>
+        </div>
+      </section>
+
+      <main class="workspace">
+        <section class="balance-strip" aria-label="Wallet summary">
+          <div class="metric metric-hero">
+            <span class="metric-label">Unified Balance</span>
+            <strong id="unifiedBalance">$0.00</strong>
+            <small id="walletAddress">No wallet connected</small>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Pending deposits</span>
+            <strong id="pendingBalance">$0.00</strong>
+            <small>Circle Gateway state</small>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Arc spend ready</span>
+            <strong id="arcReady">$0.00</strong>
+            <small>Sub-second settlement path</small>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Portfolio balance</span>
+            <strong id="portfolioBalance">$0.00</strong>
+            <small id="sourceCount">5 tracked networks</small>
+          </div>
+        </section>
+
+        <div id="appNotice" class="app-notice" role="status" aria-live="polite" hidden></div>
+
+        <section class="route-panel" aria-label="USDC route">
+          <div class="route-copy">
+            <span class="section-kicker">Route State</span>
+            <h2>Deposit, unify, spend.</h2>
+            <div class="route-steps" aria-label="Route steps">
+              <span id="sourceStep">Source chains</span>
+              <span id="gatewayStep">Circle Gateway</span>
+              <span id="arcStep">Arc_Testnet</span>
+            </div>
+          </div>
+          <img
+            class="route-visual"
+            src="./assets/arc-route.svg"
+            alt="USDC balances from Ethereum, Base, Arbitrum and Solana converging into Arc"
+          />
+        </section>
+
+        <section class="action-grid">
+          <article class="panel chain-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="section-kicker">Balances</span>
+                <h2>Chain breakdown</h2>
+              </div>
+              <button id="rebalanceDemo" class="icon-button" type="button" title="Refresh demo balances">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M20 11a8 8 0 0 0-14.8-4.2L4 8" />
+                  <path d="M4 4v4h4" />
+                  <path d="M4 13a8 8 0 0 0 14.8 4.2L20 16" />
+                  <path d="M20 20v-4h-4" />
+                </svg>
+              </button>
+            </div>
+            <div id="chainList" class="chain-list"></div>
+          </article>
+
+          <article class="panel form-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="section-kicker">Deposit</span>
+                <h2>Move USDC into Unified Balance</h2>
+              </div>
+            </div>
+            <form id="depositForm" class="wallet-form">
+              <label for="sourceChain">Source chain</label>
+              <select id="sourceChain" name="sourceChain"></select>
+
+              <div class="field-meta">
+                <span>Available</span>
+                <strong id="sourceAvailable">$0.00</strong>
+              </div>
+
+              <label for="depositAmount">Amount</label>
+              <div class="amount-row">
+                <input id="depositAmount" name="depositAmount" inputmode="decimal" value="1.00" />
+                <span>USDC</span>
+              </div>
+
+              <button id="depositMax" class="text-action" type="button">Use max</button>
+
+              <button id="depositButton" class="primary-action wide" type="submit">Deposit</button>
+              <p id="depositHint" class="form-hint">Demo deposits confirm after a short Gateway pending state.</p>
+            </form>
+          </article>
+
+          <article class="panel form-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="section-kicker">Spend</span>
+                <h2>Pay from Unified Balance on Arc</h2>
+              </div>
+            </div>
+            <form id="spendForm" class="wallet-form">
+              <label for="spendSource">Spend source</label>
+              <select id="spendSource" name="spendSource">
+                <option value="auto">Auto route</option>
+                <option value="unified">Unified Balance</option>
+                <option value="arc">Arc wallet balance</option>
+              </select>
+
+              <label for="recipientAddress">Recipient on Arc</label>
+              <input
+                id="recipientAddress"
+                name="recipientAddress"
+                spellcheck="false"
+                value="0x77AD263Cd578045105FBFC88A477CAd808d39Cf6"
+              />
+
+              <label for="spendAmount">Amount</label>
+              <div class="amount-row">
+                <input id="spendAmount" name="spendAmount" inputmode="decimal" value="1.50" />
+                <span>USDC</span>
+              </div>
+
+              <button id="spendMax" class="text-action" type="button">Use max</button>
+
+              <button id="spendButton" class="secondary-action wide" type="submit">Spend on Arc</button>
+              <p id="spendHint" class="form-hint">Demo mode uses Unified Balance. Wallet mode sends native USDC on Arc.</p>
+            </form>
+          </article>
+        </section>
+
+        <section class="activity-band">
+          <div class="panel-heading">
+            <div>
+              <span class="section-kicker">Activity</span>
+              <h2>Recent transfers</h2>
+            </div>
+            <button id="clearActivity" class="ghost-action" type="button">Clear</button>
+          </div>
+          <ol id="activityList" class="activity-list"></ol>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <dialog id="transactionDialog" class="transaction-dialog">
+      <div id="dialogIcon" class="dialog-icon" aria-hidden="true"></div>
+      <div>
+        <span id="dialogKicker" class="section-kicker">Transaction</span>
+        <h2 id="dialogTitle">Transaction complete</h2>
+        <p id="dialogDetail"></p>
+      </div>
+      <a id="dialogExplorer" class="explorer-link" href="#" target="_blank" rel="noreferrer" hidden>
+        View on ArcScan
+      </a>
+      <button id="dialogClose" class="primary-action wide" type="button">Done</button>
+    </dialog>
+
+    <script src="./gateway-adapter.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
